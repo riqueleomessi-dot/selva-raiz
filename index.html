@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="Diário simples para acompanhar saciedade, frutas do dia e consumo de água.">
+<meta name="theme-color" content="#14110e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Selva Raiz — Diário de Saciedade">
+<meta property="og:description" content="Um controle diário simples para acompanhar saciedade, frutas e água.">
+<meta property="og:url" content="https://riqueleomessi-dot.github.io/selva-raiz/">
+<link rel="canonical" href="https://riqueleomessi-dot.github.io/selva-raiz/">
+<title>Selva Raiz — Diário de Saciedade</title>
+<style>
+  :root {
+    --bg: #14110e;
+    --card: #1f1a16;
+    --card2: #29221d;
+    --accent: #d9773b;
+    --accent2: #4f9e63;
+    --fb: #1877f2;
+    --warn: #d45550;
+    --text: #efe6dd;
+    --muted: #a39589;
+    --border: #382e27;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding: 16px; }
+  .container { max-width: 480px; margin: 0 auto; }
+  header { margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+  header h1 { color: var(--accent); font-size: 1.35rem; font-weight: 700; }
+  header p { color: var(--muted); font-size: 0.86rem; margin-top: 4px; line-height: 1.4; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .card h2 { font-size: 0.98rem; margin-bottom: 10px; color: var(--text); font-weight: 700; }
+  .sub { font-size: 0.83rem; color: var(--muted); margin-bottom: 12px; line-height: 1.4; }
+  .check-item {
+    display: flex; align-items: center; gap: 10px; padding: 11px;
+    background: var(--card2); border-radius: 9px; margin-bottom: 8px; cursor: pointer; font-size: 0.92rem;
+  }
+  .check-item input { width: 18px; height: 18px; accent-color: var(--accent2); }
+  .row { display: flex; justify-content: space-between; align-items: center; background: var(--card2); padding: 12px; border-radius: 9px; margin-bottom: 8px; }
+  .btns { display: flex; align-items: center; gap: 10px; }
+  button, a.btn-link {
+    display: block; text-align: center; text-decoration: none;
+    border: none; border-radius: 9px; padding: 12px; font-weight: 700; font-size: 0.94rem;
+    cursor: pointer; background: var(--accent); color: #fff; width: 100%;
+  }
+  .btns button { width: 34px; height: 34px; padding: 0; font-size: 1.1rem; }
+  button.sec { background: var(--card2); border: 1px solid var(--border); color: var(--text); }
+  button.green, a.green { background: var(--accent2); }
+  button.fb, a.fb { background: var(--fb); margin-top: 8px; }
+  input {
+    width: 100%; padding: 12px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--card2); color: var(--text); font-size: 1rem; margin-bottom: 10px;
+  }
+  .warn { background: rgba(212,85,80,0.15); border: 1px solid var(--warn); color: #ff9e9a; padding: 10px; border-radius: 9px; font-size: 0.84rem; display: none; margin-top: 8px; line-height: 1.4; }
+  .author-box { background: var(--card2); border-left: 3px solid var(--accent); padding: 14px; border-radius: 10px; margin-bottom: 14px; }
+  .author-box p { font-size: 0.88rem; color: var(--text); line-height: 1.45; margin-bottom: 12px; }
+  .contact-info { font-size: 0.82rem; color: var(--muted); text-align: center; margin-top: 10px; }
+  .share-row { display: flex; gap: 8px; margin-top: 8px; }
+  .share-row button { margin-top: 0; font-size: 0.88rem; padding: 11px 8px; }
+  @media (max-width: 380px) { .share-row { flex-direction: column; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Selva Raiz</h1>
+    <p>Meu controle diário para comer comida de verdade, segurar a fome e cortar pacotes.</p>
+  </header>
+
+  <div class="card">
+    <h2>O que garante saciedade hoje</h2>
+    <p class="sub">Quando a base tem proteína e gordura natural, a vontade de doce cai sozinha.</p>
+    <label class="check-item"><input type="checkbox"> <span>Proteína limpa (ovos, carne ou frango puro)</span></label>
+    <label class="check-item"><input type="checkbox"> <span>Gordura natural (abacate, coco ou gema)</span></label>
+    <label class="check-item"><input type="checkbox"> <span>Zero leite, queijo ou comida de pacote</span></label>
+  </div>
+
+  <div class="card">
+    <h2>Frutas do dia</h2>
+    <p class="sub">Pode comer bem das menos açucaradas e deixar no máximo 1 das mais doces.</p>
+    <div class="row">
+      <div><strong>Menos açucaradas</strong><br><small style="color:var(--muted)">Abacate, coco, mamão, maracujá, morango</small></div>
+      <div class="btns">
+        <button class="sec" onclick="chg('l',-1)" aria-label="Remover fruta menos açucarada">-</button>
+        <span id="lVal" style="font-weight:700">0</span>
+        <button class="green" onclick="chg('l',1)" aria-label="Adicionar fruta menos açucarada">+</button>
+      </div>
+    </div>
+    <div class="row">
+      <div><strong>Mais doces</strong><br><small style="color:var(--muted)">Banana, manga, uva (máx. 1 por dia)</small></div>
+      <div class="btns">
+        <button class="sec" onclick="chg('h',-1)" aria-label="Remover fruta mais doce">-</button>
+        <span id="hVal" style="font-weight:700">0</span>
+        <button onclick="chg('h',1)" aria-label="Adicionar fruta mais doce">+</button>
+      </div>
+    </div>
+    <div id="warnBox" class="warn" role="status">Você já usou sua 1 fruta mais doce de hoje. Se bater fome depois, vai de ovo, carne, abacate ou mamão.</div>
+  </div>
+
+  <div class="card">
+    <h2>Água pura por dia</h2>
+    <input type="number" id="peso" placeholder="Seu peso em kg (ex: 66)" min="1" step="0.1" inputmode="decimal" aria-label="Seu peso em quilogramas">
+    <button class="sec" onclick="agua()">Ver quanto beber</button>
+    <p id="resAgua" style="margin-top:10px; font-weight:700; color:var(--accent2); text-align:center;" aria-live="polite"></p>
+  </div>
+
+  <div class="card">
+    <h2>Indicar esse app para alguém</h2>
+    <p class="sub">Mande para quem quer sair dos ultraprocessados e controlar o açúcar das frutas.</p>
+    <div class="share-row">
+      <button class="fb" onclick="shareFb()">Compartilhar no Facebook</button>
+      <button class="green" onclick="shareWpp()">Mandar no WhatsApp</button>
+    </div>
+  </div>
+
+  <div class="author-box">
+    <p><strong>Curtiu usar?</strong> Fiz essa versão simples para ajudar quem quer sair dos industrializados. Se você quiser a versão completa (com histórico dos dias salvos, lista de alimentos, calculadora de jejum e ideias de refeições), me chama direto:</p>
+    <a class="btn-link green" href="https://wa.me/5542988750567" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+    <a class="btn-link fb" href="https://facebook.com" target="_blank" rel="noopener noreferrer">Falar pelo Facebook (Henrique Carvalho)</a>
+    <p class="contact-info">WhatsApp: (42) 98875-0567 • Henrique Carvalho</p>
+  </div>
+</div>
+
+<script>
+  const APP_URL = 'https://riqueleomessi-dot.github.io/selva-raiz/';
+  let l = 0, h = 0;
+  function chg(t, d) {
+    if (t === 'l') { l = Math.max(0, l + d); document.getElementById('lVal').innerText = l; }
+    else {
+      h = Math.max(0, h + d);
+      document.getElementById('hVal').innerText = h;
+      document.getElementById('warnBox').style.display = h >= 1 ? 'block' : 'none';
+    }
+  }
+  function agua() {
+    const p = Number(document.getElementById('peso').value);
+    if (!Number.isFinite(p) || p <= 0) {
+      document.getElementById('resAgua').innerText = 'Digite um peso válido.';
+      return;
+    }
+    const ml = p * 35;
+    document.getElementById('resAgua').innerText = (ml/1000).toFixed(2) + ' litros (' + Math.ceil(ml/500) + ' garrafinhas de 500ml)';
+  }
+  function shareFb() {
+    const shareUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(APP_URL);
+    window.open(shareUrl, '_blank', 'noopener,noreferrer');
+  }
+  function shareWpp() {
+    const message = 'Conheça o Selva Raiz — Diário de Saciedade: ' + APP_URL;
+    window.open('https://wa.me/?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
+  }
+</script>
+</body>
+</html>
